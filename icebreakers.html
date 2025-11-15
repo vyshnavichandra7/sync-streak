@@ -1,0 +1,34 @@
+<!-- templates/icebreakers.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Icebreaker • SyncStreak</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header-wrap container">
+  <h1 class="sync-title">SYNCSTREAK</h1>
+  <div><p class="poster-sub">1-min Icebreaker</p></div>
+</div>
+
+<div class="container">
+  <div class="panel centered ice-card">
+    <h2 class="neon">1-minute Ice Breaker</h2>
+    <div id="icebox" class="icebox" style="margin-top:12px">
+      <p class="ice-question" style="font-size:18px">{{ question }}</p>
+    </div>
+    <div style="margin-top:12px;text-align:center">
+      <button class="btn btn-primary" onclick="location.href='/habit'">Try Another</button>
+      <button class="btn btn-outline" onclick="location.href='/dashboard'">Back</button>
+    </div>
+  </div>
+</div>
+
+<div class="purple-stripe"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>
+

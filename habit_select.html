@@ -1,0 +1,72 @@
+<!-- templates/habit_select.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Choose Habit • SyncStreak</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header-wrap container">
+  <h1 class="sync-title">SYNCSTREAK</h1>
+  <div><p class="poster-sub">Choose your quest — 📚⏳📈🎯💡</p></div>
+</div>
+
+<div class="container">
+  <div class="panel">
+    <h2 class="centered">Choose Your Habit Quest</h2>
+    <p id="motivation-box" class="centered small" data-base="Your squad awaits — pick a quest you love.">📚 Your squad awaits — pick a quest you love.</p>
+
+    <form method="POST" action="/save_habit">
+      <div class="habit-grid" style="margin-top:18px">
+        <button class="habit-card" name="habit" value="Reading" type="submit">
+          <img src="/static/icons/reading.svg" alt="Reading">
+          <span>Reading</span>
+        </button>
+
+        <button class="habit-card" name="habit" value="Meditation" type="submit">
+          <img src="/static/icons/meditation.svg" alt="Meditation">
+          <span>Meditation</span>
+        </button>
+
+        <button class="habit-card" name="habit" value="Fitness" type="submit">
+          <img src="/static/icons/fitness.svg" alt="Fitness">
+          <span>Fitness</span>
+        </button>
+
+        <button class="habit-card" name="habit" value="Healthy Swap" type="submit">
+          <img src="/static/icons/healthyswap.svg" alt="Healthy Swap">
+          <span>Healthy Swap</span>
+        </button>
+
+        <button class="habit-card" name="habit" value="Brain Spark" type="submit">
+          <img src="/static/icons/brain.svg" alt="Brain Spark">
+          <span>Brain Spark</span>
+        </button>
+
+        <button class="habit-card" name="habit" value="1% Skill Upgrade" type="submit">
+          <img src="/static/icons/skill.svg" alt="1% Skill">
+          <span>1% Skill</span>
+        </button>
+
+        <button class="habit-card" name="habit" value="Micro Wins" type="submit">
+          <img src="/static/icons/micro.svg" alt="Micro Wins">
+          <span>Micro Wins</span>
+        </button>
+      </div>
+
+      <div class="custom-row">
+        <input type="text" name="custom_habit" placeholder="Create a custom habit">
+        <button class="btn btn-primary" type="submit">Continue</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="purple-stripe"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>
+

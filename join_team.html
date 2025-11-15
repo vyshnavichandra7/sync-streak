@@ -1,0 +1,45 @@
+<!-- templates/join_team.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Join Team • SyncStreak</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header-wrap container">
+  <h1 class="sync-title">SYNCSTREAK</h1>
+  <div><p class="poster-sub">Join a Team</p></div>
+</div>
+
+<div class="container">
+  <div class="panel">
+    <form method="POST" action="/join_team" class="form-grid">
+      <label>Team name: <input name="team_name" id="teamInput" required></label>
+      <label style="font-size:13px;color:#666">Your name is auto-filled from registration.</label>
+      <div style="margin-top:12px;text-align:center">
+        <button class="btn btn-primary" type="submit">Join</button>
+        <button class="btn btn-outline" type="button" onclick="location.href='/team_select'">Back</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+/* If route passed direct_team variable, prefill */
+(function(){
+  // template engine will fill direct_team if present
+  var team = "{{ direct_team if direct_team else '' }}";
+  if(team && team.length>0){
+    document.getElementById('teamInput').value = team;
+  }
+})();
+</script>
+
+<div class="purple-stripe"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>
+

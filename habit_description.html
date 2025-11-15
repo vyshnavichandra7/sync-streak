@@ -1,0 +1,46 @@
+<!-- templates/habit_description.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Habit Details • SyncStreak</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="header-wrap container">
+  <h1 class="sync-title">SYNCSTREAK</h1>
+  <div><p class="poster-sub">Pick your quest — tell us why</p></div>
+</div>
+
+<div class="container">
+  <div class="panel">
+    <h2 class="centered">Confirm your habit</h2>
+    <div class="habit-desc" style="margin-top:12px">
+      <div class="icon">
+        <img id="habitIcon" src="/static/icons/{{ habit | lower | replace(' ','') }}.svg" alt="{{ habit }}" style="width:84px;height:84px">
+      </div>
+      <div class="text">
+        <h3>{{ habit }} <span style="font-size:18px">📚</span></h3>
+        <p style="margin-top:8px;font-size:16px">{{ description }}</p>
+      </div>
+    </div>
+
+    <form method="POST" action="/save_reason" style="margin-top:16px">
+      <input type="hidden" name="habit" value="{{ habit }}">
+      <label style="display:block;margin-top:10px">Why do you want to develop this habit?<br>
+        <textarea name="reason" required rows="4" style="width:100%;padding:12px;border-radius:8px;border:3px solid var(--purple)"></textarea>
+      </label>
+      <div style="margin-top:12px;text-align:center">
+        <button class="btn btn-primary" type="submit">Confirm & Continue</button>
+        <button type="button" class="btn btn-outline" onclick="location.href='/habit'">Back</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="purple-stripe"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>
+

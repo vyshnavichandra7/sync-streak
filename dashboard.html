@@ -1,0 +1,120 @@
+<!-- templates/dashboard.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard • SyncStreak</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header-wrap container">
+  <h1 class="sync-title">SYNCSTREAK</h1>
+  <div><p class="poster-sub">Team: <strong>{{ team }}</strong> — Habit: <strong>{{ data.habit }}</strong></p></div>
+</div>
+
+<div class="container">
+  <div class="poster-main">
+    <div class="left-col">
+      <div class="panel">
+        <h3>Members</h3>
+        <ul class="member-list">
+          {% for m in data.members %}
+          <li class="member-row">
+            <img src="/static/avatars/{{ users[m].avatar }}" class="avatar-small">
+            <div>
+              <div class="member-name">{{ m }}</div>
+              <div class="pixel-bar" style="margin-top:6px">
+                <div class="pixel-fill" style="width: {{ data.progress[m] if data.progress and m in data.progress else 0 }}%"></div>
+              </div>
+            </div>
+          </li>
+          {% endfor %}
+        </ul>
+
+        <form action="/update_progress" method="POST" style="margin-top:14px">
+          <button class="btn btn-primary" type="submit">I completed my task (Grant 20%)</button>
+        </form>
+      </div>
+    </div>
+
+    <aside style="width:360px">
+      <div class="panel">
+        <h3>Team Progress</h3>
+        <div class="team-progress-ring">
+          <canvas id="progressRing" width="160" height="160"></canvas>
+          <div id="ringLabel" class="small">0%</div>
+        </div>
+
+        <div style="margin-top:12px;text-align:center">
+          <button class="btn btn-yellow" onclick="location.href='/icebreaker'">Play Icebreaker</button>
+          <button class="btn btn-outline" onclick="location.href='/team_select'">Back</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px">
+        <h4>Timer</h4>
+        <div id="timerDisplay" class="timer-display">25:00</div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:8px">
+          <button class="btn btn-primary" onclick="startTimer()">Start</button>
+          <button class="btn btn-outline" onclick="pauseTimer()">Pause</button>
+          <button class="btn btn-yellow" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:12px;text-align:center">
+        <div class="reward-chest" onclick="openChest()">
+          <img id="chestImg" src="/static/icons/chest-closed.png" alt="chest">
+          <p class="small">Daily Reward</p>
+        </div>
+
+        <div style="margin-top:12px" class="team-avatar-box centered">
+          <img id="teamAvatar" src="/static/icons/team-avatar1.png" class="team-avatar" alt="team">
+          <p class="small">Team Avatar</p>
+        </div>
+
+        <div style="margin-top:8px" class="level-box">
+          <p class="level-text">LEVEL: <span id="teamLevel">1</span></p>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<div id="confetti"></div>
+<div class="purple-stripe"></div>
+
+<script src="/static/script.js"></script>
+<script>
+  const progressData = {{ data.progress | tojson }};
+  const members = Object.keys(progressData || {});
+  const vals = members.map(m=>progressData[m]||0);
+  const avg = vals.length ? Math.round(vals.reduce((a,b)=>a+b,0)/vals.length) : 0;
+  document.getElementById('ringLabel').innerText = avg + '%';
+  // draw ring
+  (function(){
+    const canvas=document.getElementById('progressRing');
+    const ctx=canvas.getContext('2d');
+    const center=80; const radius=60; let cur=0; const target=avg;
+    function draw(p){
+      ctx.clearRect(0,0,160,160);
+      ctx.beginPath(); ctx.arc(center,center,radius,0,Math.PI*2); ctx.lineWidth=12; ctx.strokeStyle='#2b2b2b'; ctx.stroke();
+      ctx.beginPath(); ctx.arc(center,center,radius,-Math.PI/2,-Math.PI/2 + (Math.PI*2)*(p/100)); ctx.lineWidth=12; ctx.strokeStyle='#FFDD57'; ctx.lineCap='round'; ctx.stroke();
+    }
+    function step(){ if(cur<target){ cur+=1; draw(cur); document.getElementById('ringLabel').innerText = cur + '%'; requestAnimationFrame(step); } }
+    draw(0); step();
+  })();
+  // update level and trigger effects
+  (function(){
+    const streak = {{ data.streak }};
+    const lvl = Math.min(20, streak*2);
+    document.getElementById('teamLevel').innerText = lvl;
+    if(streak>0){ launchConfetti(); growAvatar(); tryPlaySound('/static/applause.mp3'); }
+  })();
+</script>
+</body>
+</html>
+

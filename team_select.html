@@ -1,0 +1,30 @@
+<!-- templates/team_select.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Team Options • SyncStreak</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="header-wrap container">
+  <h1 class="sync-title">SYNCSTREAK</h1>
+  <div><p class="poster-sub">Team Options — group by habit</p></div>
+</div>
+
+<div class="container">
+  <div class="panel centered">
+    <button class="btn btn-primary" onclick="location.href='/create_team'">Create Team</button>
+    <button class="btn btn-yellow" onclick="location.href='/join_team'">Join Team</button>
+    <button class="btn btn-outline" onclick="location.href='/auto_team'">Auto-match (same habit)</button>
+    <p class="small" style="margin-top:8px">Max 5 members per team — each member = 20% contribution</p>
+  </div>
+</div>
+
+<div class="purple-stripe"></div>
+<script src="/static/script.js"></script>
+</body>
+</html>
+

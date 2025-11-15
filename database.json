@@ -1,0 +1,43 @@
+{
+    "users": {
+        "hi": {
+            "name": "hi",
+            "age": "19",
+            "phone": "9849678909",
+            "avatar": "avatar2.png",
+            "habit": "Meditation",
+            "reason": "to develop our mental health"
+        },
+        "v": {
+            "name": "v",
+            "age": "12",
+            "phone": "123",
+            "avatar": "spidy.png",
+            "habit": "Micro Wins",
+            "reason": "rtijdfzd8hfdj"
+        }
+    },
+    "teams": {
+        "Techie Duo": {
+            "members": [
+                "hi",
+                "hi"
+            ],
+            "progress": {
+                "hi": 0
+            },
+            "streak": 0,
+            "habit": "Meditation"
+        },
+        "Team1393": {
+            "members": [
+                "v"
+            ],
+            "progress": {
+                "v": 0
+            },
+            "streak": 0,
+            "habit": "Micro Wins"
+        }
+    }
+}
